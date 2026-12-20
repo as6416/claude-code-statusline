@@ -3,10 +3,10 @@
 A one-line status bar for Claude Code that looks like the oh-my-zsh `robbyrussell` prompt:
 
 ```
-➜  my-project git:(main) owner/repo [Opus] ctx:███░░░░░░░ 32% $1.84
+➜  my-project git:(main) owner/repo [Opus] ctx:███░░░░░░░ 32% 5h:24% 7d:41% $1.84
 ```
 
-Left to right: current folder, git branch, GitHub repo, model, how full the context window is (green under 50%, yellow under 80%, red above), and the session cost.
+Left to right: current folder, git branch, GitHub repo, model, how full the context window is (green under 50%, yellow under 80%, red above), and your subscription usage (the 5-hour window and the 7-day limit, same colours), and the session cost. The usage figures appear only for Claude Pro, Max and Ultra subscribers, after the first reply in a session.
 
 ## Install
 

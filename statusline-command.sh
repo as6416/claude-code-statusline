@@ -18,6 +18,9 @@ fi
 
 used=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
 
+five=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
+week=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
+
 cost=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
 
 # Build the status line
@@ -64,6 +67,17 @@ if [ -n "$used" ]; then
 
   printf " \033[90mctx:\033[0m\033[%sm%s\033[0m \033[90m%d%%\033[0m" "$color" "$bar" "$pct"
 fi
+
+# Subscription usage windows: the 5-hour session and the 7-day limit.
+# Only present for Pro/Max subscribers, after the first response.
+quota() {
+  [ -z "$2" ] && return
+  q=$(printf "%.0f" "$2")
+  if [ "$q" -lt 50 ]; then c=32; elif [ "$q" -lt 80 ]; then c=33; else c=31; fi
+  printf " \033[90m%s\033[0m\033[%sm%d%%\033[0m" "$1" "$c" "$q"
+}
+quota "5h:" "$five"
+quota "7d:" "$week"
 
 if [ -n "$cost" ]; then
   printf " \033[90m\$%.2f\033[0m" "$cost"
